@@ -66,7 +66,7 @@ public class Attempt implements Comparable<Attempt>, Scorable {
 		}
 
 		double acc = 0.0;
-		
+
 		// Prevents out of bounds.
 		int minLength = Math.min(attempt.length(), reference.length());
 		for (int i = 0; i < minLength; i++) {
@@ -82,42 +82,41 @@ public class Attempt implements Comparable<Attempt>, Scorable {
 
 	public double getWPM() {
 		if (this.attempt == null || this.attempt.isEmpty() || this.elapsedMs <= 0) {
-	        return 0.0;
-	    }
-		
+			return 0.0;
+		}
+
 		// Dividing by 5 gives a good approximation of keystrokes per minute.
 		// This is a standard amongst most typing games.
-	    double words = this.attempt.length() / 5.0;
-	    double minutes = this.elapsedMs / 60000.0;
-	    return (double) words / minutes;
+		double words = this.attempt.length() / 5.0;
+		double minutes = this.elapsedMs / 60000.0;
+		return (double) words / minutes;
 	}
 
 	// The score for this attempt only.
 	public double calculateScore() {
 		double mult = 1.0;
-		
+
 		if (difficulty == Difficulty.MEDIUM) {
 			mult = Scorable.MEDIUM_MULT;
-		}
-		else if (difficulty == Difficulty.HARD) {
+		} else if (difficulty == Difficulty.HARD) {
 			mult = Scorable.HARD_MULT;
 		}
-		
+
 		return getWPM() * (getAccuracy() / 100) * mult;
 	}
 
 	public String toString() {
-		return String.format("Score: %.2f, Accuracy: %.2f, WPM: %.2f, Time Taken (ms): %d", 
-				calculateScore(), getAccuracy(), getWPM(), getElapsedMs());
+		return String.format("Score: %.2f, Accuracy: %.2f, WPM: %.2f, Time Taken (ms): %d", calculateScore(),
+				getAccuracy(), getWPM(), getElapsedMs());
 	}
 
 	// Compares WPM first then the accuracy.
 	public int compareTo(Attempt other) {
-		if (Double.compare(getWPM(), other.getWPM()) == 0) {
-			if (Double.compare(getAccuracy(), other.getAccuracy()) == 0) {
+		if (Double.compare(other.getWPM(), getWPM()) == 0) {
+			if (Double.compare(other.getAccuracy(), getAccuracy()) == 0) {
 				return 0;
 			}
-			return Double.compare(getAccuracy(), other.getAccuracy());
+			return Double.compare(other.getAccuracy(), getAccuracy());
 		}
 		return Double.compare(other.getWPM(), getWPM());
 	}

@@ -1,7 +1,7 @@
 package app;
 
 public class PracticeAttempt extends Attempt {
-	
+
 	public PracticeAttempt(String attempt, String reference, long elapsedMs, Difficulty difficulty) {
 		super(attempt, reference, elapsedMs, difficulty);
 	}
@@ -15,4 +15,3 @@ public class PracticeAttempt extends Attempt {
 		return "[Practice] " + super.toString();
 	}
 }
-

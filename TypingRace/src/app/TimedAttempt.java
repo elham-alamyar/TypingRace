@@ -2,7 +2,7 @@ package app;
 
 public class TimedAttempt extends Attempt {
 	private long timeLimitMs;
-	
+
 	public TimedAttempt(String attempt, String reference, long elapsedMs, Difficulty difficulty, long timeLimitMs) {
 		super(attempt, reference, elapsedMs, difficulty);
 		this.timeLimitMs = timeLimitMs;
@@ -15,7 +15,7 @@ public class TimedAttempt extends Attempt {
 	public void setTimeLimitMs(long timeLimitMs) {
 		this.timeLimitMs = timeLimitMs;
 	}
-	
+
 	public boolean isFailed() {
 		return getElapsedMs() > timeLimitMs;
 	}
@@ -28,9 +28,8 @@ public class TimedAttempt extends Attempt {
 		}
 		return super.calculateScore() * ((double) timeLimitMs / elapsed);
 	}
-	
+
 	public String toString() {
-		return "[Timed] " + super.toString() +
-				(String.format(" (%s!)", isFailed()? "Failed" : "Passed"));
+		return "[Timed] " + super.toString() + (String.format(" (%s!)", isFailed() ? "Failed" : "Passed"));
 	}
 }
