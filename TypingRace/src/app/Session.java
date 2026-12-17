@@ -4,16 +4,39 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class Session implements Scorable {
-	private ArrayList<Attempt > attempts;
+	private ArrayList<Attempt> attempts;
 
+	public Session(ArrayList<Attempt> attempts) {
+		this.attempts = new ArrayList<Attempt>(attempts);
+	}
+	
+	public Session() {
+		this(new ArrayList<>());
+	}
+	
+public void addAttempt(Attempt att) {
+		attempts.add(att);
+	}
+	
 	public ArrayList<Attempt> getAttempts() {
 		return new ArrayList<Attempt>(this.attempts);
 	}
 
 	public void setAttempts(ArrayList<Attempt> attempts) {
-		this.attempts = new ArrayList<Attempt>(this.attempts);
+		this.attempts = new ArrayList<Attempt>(attempts);
 	}
 
+	// Recursive method which gets total time.
+	public long getTotalTime() {
+		return getTotalTimeMsAux(0);
+	}
+	public long getTotalTimeMsAux(int index) {
+	    if (index >= attempts.size()) {
+	        return 0; // Base case
+	    }
+	    return attempts.get(index).getElapsedMs() + getTotalTimeMsAux(index + 1);
+	}
+	
 	// Average score amongst all attempts.
 	public double calculateScore() {
 		if (attempts.isEmpty()) {
@@ -60,7 +83,7 @@ public class Session implements Scorable {
 		ArrayList<Attempt> sorted = getAttempts();
 		Collections.sort(sorted);
 		result.append(
-				"Played a total of " + Attempt.getTotalAttempts() + " games:");
+				"Played a total of " + Attempt.getTotalAttempts() + " games:\n");
 		
 		for (Attempt att : sorted) {
 			// So it isn't zero-indexed.
@@ -72,8 +95,9 @@ public class Session implements Scorable {
 		
 		result.append("\n");
 		result.append("Average of all games:\n");
-		result.append(String.format("Score: %d, Accuracy: %.2f, WPM: %.2f", 
+		result.append(String.format("Score: %.2f, Accuracy: %.2f, WPM: %.2f", 
 				calculateScore(), getAccuracy(), getWPM()));
+		result.append("\nTotal time: " + getTotalTime());
 		
 		return result.toString();
 	}

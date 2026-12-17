@@ -5,28 +5,29 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public class Database {
-	private static final String PATH = "database.txt";
+	private String path;
 	
-	private Difficulty difficulty;
-	
-	public Database(Difficulty difficulty) {
-		this.difficulty = difficulty;
+	public Database(String path) {
+		this.path = path;
 	}
 
-	public Difficulty getDifficulty() {
-		return difficulty;
+	
+	public String getPath() {
+		return path;
 	}
 
-	public void setDifficulty(Difficulty difficulty) {
-		this.difficulty = difficulty;
+
+	public void setPath(String path) {
+		this.path = path;
 	}
-	
+
+
 	public String getSentence(Difficulty diffculty) {
 		String result = "";
 		int sentenceNum = (int) (Math.random() * 20);
 		int i = 0;
 		
-		try (Scanner reader = new Scanner(new File(PATH))) {
+		try (Scanner reader = new Scanner(new File(path))) {
 			boolean sectionFound = false;
 		
 			while (reader.hasNextLine()) {

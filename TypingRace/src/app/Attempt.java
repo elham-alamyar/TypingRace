@@ -107,7 +107,7 @@ public class Attempt implements Comparable<Attempt>, Scorable {
 	}
 
 	public String toString() {
-		return String.format("Score: %d, Accuracy: %.2f, WPM: %.2f, Time Taken (ms): %d", 
+		return String.format("Score: %.2f, Accuracy: %.2f, WPM: %.2f, Time Taken (ms): %d", 
 				calculateScore(), getAccuracy(), getWPM(), getElapsedMs());
 	}
 
@@ -119,7 +119,7 @@ public class Attempt implements Comparable<Attempt>, Scorable {
 			}
 			return Double.compare(getAccuracy(), other.getAccuracy());
 		}
-		return Double.compare(getWPM(), other.getWPM());
+		return Double.compare(other.getWPM(), getWPM());
 	}
 
 }
