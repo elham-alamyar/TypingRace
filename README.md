@@ -1,0 +1,18 @@
+For my final project, I worked on a typing game where the user has to type in the given sentence into the console as fast as possible. I added 3 different difficulties, each ramping up how difficult the sentences given are. There are also 3 different game modes: Normal, Timed, and Practice. Timed differs in that the user is given a score of 0 if the sentence is not typed in the given time. The words per minute calculation is done by dividing the number of words by the elapsed time. The elapsed time is calculated by subtracting start time from the end time, where the start time is tracked right before asking the user for the input, and the end time is right after they hit enter. A text file serves as the database, containing all of the sentences the user has to type out, with their according difficulties. The database is composed of 20 easy sentences, 20 medium ones, and 20 difficult ones.
+
+Starting the game is not difficult. Once the project is set up on Eclipse, with the database.txt attached, the game requires no further setup. The program will ask you about difficulty of the sentences and also the mode. Make sure the database.txt is attached, as the missing of the file will result in a runtime error. The addition of more sentences into the database is supported, as long as the syntax of the file is followed.
+
+There are 6 classes:
+
+- Driver: the actual logic of the game's runtime.
+- Attempt: stores the user's attempt, the reference sentence, the elapsed time, and the difficulty of the sentence. The class implements the Scorable interface, which forces the class to implement calculateScore(), getAccuracy(), and getWPM(). This is so when the attempt is done, the score, accuracy, and the WPM of that attempt is easily calculated. It also implements the Comparable interface, adding the ability for the attempts to be sorted by WPM then accuracy.
+- PracticeAttempt: subclass of Attempt which overrides some of the methods from Attempt to its own logic.
+- TimedAttempt: similar to PracticeAttempt.
+- Session: stores an ArrayList of all of the Attempts, making it easier for the end results to be computed.
+- Database: used to return a sentence of a given difficulty from the database.
+
+The game is able to accurately calculate the user's WPM given its implementation. However, it should be taken with a grain of salt, as it is a mere approximation of keystrokes per minute. Furthermore, accuracy can be very inaccurate at times, as the reference sentence and the attempt sentence are scanned 1 character at a time. Thus, if the user's sentence is offset by a single character, the accuracy will be very low. This is a great challenge that I faced, and unfortunately, I was not able to find a feasible solution in the given time.
+
+Debugging Summary:
+
+There were many bugs I encountered when I was play testing this program. One of them being that the compareTo() method in Attempt was leading to Session printing the attempts in descending order of WPM. I eventually solved it by swapping Double.compare(getWPM(), other.getWPM()); to Double.compare(other.getWPM(), getWPM());. Again, the bug about the accuracy above was tested many times and many remedies were tried. For instance: trying to read by two characters at a time. This was unrealistic, as it did not solve the problem at hand. I also had a lot of difficulties with the getSentence() method for the database, as the syntax of the txt file required the algorithm to be specialized solely for it. Sometimes more than one sentence was included in the reference sentence. I luckily solved this through pure brute force and trial and error.
